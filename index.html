@@ -67,6 +67,14 @@ const sample=`date,n1,n2,n3,n4,n5,n6,special
 2026-11-07,6,15,28,39,47,54,22`;
 document.querySelector('#csv').value=sample;
 document.querySelector('#rawData').value=localStorage.getItem('power655Data')||sample;
+fetch('data/power655_history.csv?ts='+Date.now())
+ .then(r=>r.ok?r.text():Promise.reject())
+ .then(t=>{
+   document.querySelector('#rawData').value=t;
+   document.querySelector('#csv').value=t;
+   document.querySelector('#collectStatus').textContent='Đã tự nạp dữ liệu lịch sử từ kho GitHub.';
+ })
+ .catch(()=>{});
 document.querySelector('#collect').onclick=()=>{
  try{const raw=document.querySelector('#rawData').value;parse(raw);document.querySelector('#csv').value=raw;localStorage.setItem('power655Data',raw);document.querySelector('#collectStatus').textContent='Đã chuẩn hóa và lưu '+(raw.trim().split(/\r?\n/).length-1)+' kỳ dữ liệu trên trình duyệt.'}
  catch(e){document.querySelector('#collectStatus').textContent=e.message}
