@@ -13,7 +13,7 @@ body{max-width:1120px;margin:0 auto;padding:20px 16px;background:radial-gradient
 .hero-card{padding:32px 28px;position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #67e8f955;border-radius:50%;right:-35px;top:-60px;box-shadow:0 0 0 18px #67e8f911,0 0 0 38px #67e8f908}
 h1{font-size:clamp(34px,6vw,64px);line-height:1;margin:8px 0 12px;color:#7ff7df;letter-spacing:-2px}h2{margin-top:0;font-size:22px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;color:#6ee7f9;font-weight:800}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.hero-meta span{font-size:12px;color:#b7cce0;padding:8px 11px;border-radius:999px;background:#071323aa;border:1px solid #315878}
 .muted{color:#a9bad0}.warning{border-left:4px solid #ffd166;padding:12px 0 12px 14px;color:#ffe6a5;background:#3a2b0c33;border-radius:0 10px 10px 0}
-textarea{width:100%;min-height:170px;background:#06101e;color:#eaf4ff;border:1px solid #3b688b;border-radius:14px;padding:14px;box-sizing:border-box;font:14px ui-monospace,SFMono-Regular,Consolas,monospace;line-height:1.5;box-shadow:inset 0 0 25px #0005}
+.workflow{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.step-label{color:#6ee7f9;text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800}.collector-input{width:100%;box-sizing:border-box;background:#06101e;color:#eaf4ff;border:1px solid #3b688b;border-radius:12px;padding:12px;margin:8px 0;font:14px system-ui}textarea{width:100%;min-height:170px;background:#06101e;color:#eaf4ff;border:1px solid #3b688b;border-radius:14px;padding:14px;box-sizing:border-box;font:14px ui-monospace,SFMono-Regular,Consolas,monospace;line-height:1.5;box-shadow:inset 0 0 25px #0005}
 button{background:linear-gradient(135deg,#5eead4,#38bdf8);color:#03131d;border:0;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer;margin-top:12px;box-shadow:0 10px 26px #22d3ee33;transition:transform .2s,box-shadow .2s}button:hover{transform:translateY(-2px);box-shadow:0 14px 30px #22d3ee55}
 #result{display:none}.balls{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}.ball{width:68px;height:68px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe88a,#e58a1d);color:#351b00;font-size:22px;font-weight:900;transform:rotate(-4deg);box-shadow:inset -7px -8px 13px #983d00aa,0 10px 24px #0008,0 0 28px #ffd16655}.ball:nth-child(even){transform:rotate(4deg)}.special{background:linear-gradient(145deg,#ff9eb5,#b51d55);color:white;box-shadow:inset -7px -8px 13px #6c1239aa,0 10px 24px #0008,0 0 30px #fb718555}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:#071323aa;border:1px solid #315878;border-radius:14px;padding:14px}.stat b{display:block;color:#7ff7df;font-size:24px;margin-top:4px}
@@ -34,7 +34,17 @@ small{color:#8fa6bd}
 <p class="warning">Không thể dự đoán chắc chắn tương lai hoặc đảm bảo trúng thưởng. Chỉ dùng cho nghiên cứu và giải trí.</p>
 </div>
 <div class="card">
-<h2>Dữ liệu lịch sử CSV</h2>
+<div class="step-label">01 / Thu thập dữ liệu</div>
+<h2>Kho dữ liệu lịch sử</h2>
+<p class="muted">Dán CSV hoặc dữ liệu kết quả đã cào từ nguồn của bạn. URL tự động cần API/CORS được cho phép.</p>
+<input id="sourceUrl" class="collector-input" placeholder="Nguồn dữ liệu / URL (ghi chú)">
+<textarea id="rawData" class="collector-input" placeholder="Dán CSV vào đây..."></textarea>
+<button id="collect">Chuẩn hóa và lưu dữ liệu</button>
+<p id="collectStatus" class="muted"></p>
+</div>
+<div class="card">
+<div class="step-label">02 / Phân tích dữ liệu</div>
+<h2>Tạo bộ số tham khảo</h2>
 <p class="muted">Cột bắt buộc: <code>date,n1,n2,n3,n4,n5,n6,special</code></p>
 <textarea id="csv"></textarea>
 <button id="run">Phân tích và tạo bộ số tham khảo</button>
@@ -56,6 +66,11 @@ const sample=`date,n1,n2,n3,n4,n5,n6,special
 2026-11-10,1,12,20,33,41,7
 2026-11-07,6,15,28,39,47,54,22`;
 document.querySelector('#csv').value=sample;
+document.querySelector('#rawData').value=localStorage.getItem('power655Data')||sample;
+document.querySelector('#collect').onclick=()=>{
+ try{const raw=document.querySelector('#rawData').value;parse(raw);document.querySelector('#csv').value=raw;localStorage.setItem('power655Data',raw);document.querySelector('#collectStatus').textContent='Đã chuẩn hóa và lưu '+(raw.trim().split(/\r?\n/).length-1)+' kỳ dữ liệu trên trình duyệt.'}
+ catch(e){document.querySelector('#collectStatus').textContent=e.message}
+};
 function parse(text){
  const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  if(lines.length<2) throw Error('Cần ít nhất một dòng dữ liệu sau tiêu đề.');
