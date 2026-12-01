@@ -54,10 +54,21 @@ const sample=`date,n1,n2,n3,n4,n5,n6,special
 2026-11-07,6,15,28,39,47,54,22`;
 document.querySelector('#csv').value=sample;
 function parse(text){
- const lines=text.trim().split(/\r?\n/).filter(Boolean), headers=lines.shift().split(',').map(x=>x.trim());
+ const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(lines.length<2) throw Error('Cần ít nhất một dòng dữ liệu sau tiêu đề.');
+ const headers=lines.shift().split(',').map(x=>x.trim().toLowerCase());
  const pos=Object.fromEntries(headers.map((h,i)=>[h,i]));
- if(!['n1','n2','n3','n4','n5','n6','special'].every(k=>k in pos)) throw Error('Thiếu cột bắt buộc.');
- return lines.map(line=>{const c=line.split(',');const main=[1,2,3,4,5,6].map(i=>Number(c[pos['n'+i]]));const special=Number(c[pos.special]);if(main.some(n=>!Number.isInteger(n)||n<1||n>55)||new Set(main).size!==6||!Number.isInteger(special)||special<1||special>55) throw Error('Có dòng dữ liệu không hợp lệ.');return {main,special};});
+ const required=['n1','n2','n3','n4','n5','n6','special'];
+ if(!required.every(k=>k in pos)) throw Error('Thiếu cột bắt buộc: date,n1,n2,n3,n4,n5,n6,special');
+ return lines.map((line,index)=>{
+  const rowNumber=index+2, c=line.split(',').map(x=>x.trim());
+  if(c.length<headers.length) throw Error('Dòng '+rowNumber+' thiếu cột; cần '+headers.length+' giá trị.');
+  const main=[1,2,3,4,5,6].map(i=>Number(c[pos['n'+i]])), special=Number(c[pos.special]);
+  if(main.some(n=>!Number.isInteger(n)||n<1||n>55)) throw Error('Dòng '+rowNumber+': số chính phải là số nguyên từ 1 đến 55.');
+  if(new Set(main).size!==6) throw Error('Dòng '+rowNumber+': 6 số chính không được trùng nhau.');
+  if(!Number.isInteger(special)||special<1||special>55) throw Error('Dòng '+rowNumber+': số đặc biệt phải từ 1 đến 55.');
+  return {main,special};
+ });
 }
 function discuss(result,draws){
  const even=result.main.filter(n=>n%2===0).length, low=result.main.filter(n=>n<=27).length;
