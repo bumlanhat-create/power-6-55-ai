@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power 6/55 AI</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#07111f;color:#eef6ff}
+body{max-width:900px;margin:0 auto;padding:28px 18px;background:radial-gradient(circle at top,#12345a,#07111f 55%);min-height:100vh}
+.card{background:#101e31;border:1px solid #254665;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 35px #0005}
+h1{margin:0 0 8px;color:#66f0d2} h2{margin-top:0}
+.muted{color:#a9bad0}.warning{border-left:4px solid #ffc857;padding-left:12px;color:#ffe6a5}
+textarea{width:100%;min-height:150px;background:#081321;color:#eaf4ff;border:1px solid #315878;border-radius:10px;padding:12px;box-sizing:border-box;font:14px ui-monospace,monospace}
+button{background:#39dfbd;color:#04221c;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;margin-top:12px}
+button:hover{filter:brightness(1.1)}
+#result{display:none}.balls{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.ball{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffdd72,#d97918);color:#351b00;font-size:20px;font-weight:800;box-shadow:inset -5px -6px 10px #983d00aa,0 4px 12px #0007}.special{background:linear-gradient(145deg,#ff8ba7,#b51d55);color:white}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#0a1727;border-radius:10px;padding:12px}.stat b{display:block;color:#66f0d2;font-size:20px}
+small{color:#8fa6bd}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Power 6/55 AI</h1>
+<p class="muted">Phân tích thống kê minh bạch từ dữ liệu lịch sử.</p>
+<p class="warning">Không thể dự đoán chắc chắn tương lai hoặc đảm bảo trúng thưởng. Chỉ dùng cho nghiên cứu và giải trí.</p>
+</div>
+<div class="card">
+<h2>Dữ liệu lịch sử CSV</h2>
+<p class="muted">Cột bắt buộc: <code>date,n1,n2,n3,n4,n5,n6,special</code></p>
+<textarea id="csv"></textarea>
+<button id="run">Phân tích và tạo bộ số tham khảo</button>
+</div>
+<div id="result" class="card">
+<h2>Kết quả tham khảo</h2>
+<div id="balls" class="balls"></div>
+<div class="stats"><div class="stat">Số kỳ dữ liệu<b id="count">—</b></div><div class="stat">Tổng bộ số<b id="sum">—</b></div><div class="stat">Số đặc biệt<b id="special">—</b></div></div>
+<p id="note" class="muted"></p>
+</div>
+<script>
+const sample=`date,n1,n2,n3,n4,n5,n6,special
+2026-11-24,36,40,43,46,50,55,15
+2026-11-21,3,8,17,29,44,52,10
+2026-11-19,8,17,20,35,44,45,16
+2026-11-17,2,11,24,31,41,9
+2026-11-14,5,14,22,35,48,53,26
+2026-11-12,8,17,27,35,44,16
+2026-11-10,1,12,20,33,41,7
+2026-11-07,6,15,28,39,47,54,22`;
+document.querySelector('#csv').value=sample;
+function parse(text){
+ const lines=text.trim().split(/\r?\n/).filter(Boolean), headers=lines.shift().split(',').map(x=>x.trim());
+ const pos=Object.fromEntries(headers.map((h,i)=>[h,i]));
+ if(!['n1','n2','n3','n4','n5','n6','special'].every(k=>k in pos)) throw Error('Thiếu cột bắt buộc.');
+ return lines.map(line=>{const c=line.split(',');const main=[1,2,3,4,5,6].map(i=>Number(c[pos['n'+i]]));const special=Number(c[pos.special]);if(main.some(n=>!Number.isInteger(n)||n<1||n>55)||new Set(main).size!==6||!Number.isInteger(special)||special<1||special>55) throw Error('Có dòng dữ liệu không hợp lệ.');return {main,special};});
+}
+function predict(draws){
+ const score=Array(56).fill(0), special=Array(56).fill(0);
+ draws.forEach((d,i)=>{const w=1+(i+1)/draws.length;d.main.forEach(n=>score[n]+=w);special[d.special]++});
+ const pool=Array.from({length:55},(_,i)=>i+1), chosen=[];
+ while(chosen.length<6){const weights=pool.map(n=>Math.max(score[n],.01)), total=weights.reduce((a,b)=>a+b,0);let r=Math.random()*total, pick=pool[pool.length-1];for(let i=0;i<pool.length;i++){r-=weights[i];if(r<=0){pick=pool[i];break}}chosen.push(pick);pool.splice(pool.indexOf(pick),1)}
+ const specialPick=Array.from({length:55},(_,i)=>i+1).sort((a,b)=>(special[b]-special[a])||(score[b]-score[a]))[0];
+ return {main:chosen.sort((a,b)=>a-b),special:specialPick};
+}
+document.querySelector('#run').onclick=()=>{try{const draws=parse(document.querySelector('#csv').value),r=predict(draws);document.querySelector('#result').style.display='block';document.querySelector('#balls').innerHTML=r.main.map(n=>'<span class="ball">'+String(n).padStart(2,'0')+'</span>').join('')+'<span class="ball special">'+String(r.special).padStart(2,'0')+'</span>';document.querySelector('#count').textContent=draws.length;document.querySelector('#sum').textContent=r.main.reduce((a,b)=>a+b,0);document.querySelector('#special').textContent=String(r.special).padStart(2,'0');document.querySelector('#note').textContent='6 bóng vàng là bộ số chính; bóng hồng là số đặc biệt. Kết quả thay đổi theo dữ liệu và tính ngẫu nhiên.'}catch(e){alert(e.message)}};
+</script>
+</body>
+</html>
