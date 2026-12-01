@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Power 6/55 AI</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#07111f;color:#eef6ff}
-body{max-width:900px;margin:0 auto;padding:28px 18px;background:radial-gradient(circle at top,#12345a,#07111f 55%);min-height:100vh}
-.card{background:#101e31;border:1px solid #254665;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 35px #0005}
-h1{margin:0 0 8px;color:#66f0d2} h2{margin-top:0}
-.muted{color:#a9bad0}.warning{border-left:4px solid #ffc857;padding-left:12px;color:#ffe6a5}
-textarea{width:100%;min-height:150px;background:#081321;color:#eaf4ff;border:1px solid #315878;border-radius:10px;padding:12px;box-sizing:border-box;font:14px ui-monospace,monospace}
-button{background:#39dfbd;color:#04221c;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;margin-top:12px}
-button:hover{filter:brightness(1.1)}
-#result{display:none}.balls{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.ball{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffdd72,#d97918);color:#351b00;font-size:20px;font-weight:800;box-shadow:inset -5px -6px 10px #983d00aa,0 4px 12px #0007}.special{background:linear-gradient(145deg,#ff8ba7,#b51d55);color:white}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#0a1727;border-radius:10px;padding:12px}.stat b{display:block;color:#66f0d2;font-size:20px}
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:#050a14;color:#f4f8ff}
+body{max-width:1120px;margin:0 auto;padding:20px 16px;background:radial-gradient(circle at 10% 0%,#173f66 0,#091b30 34%,#050a14 72%);min-height:100vh;overflow-x:hidden}
+.shell{position:relative;z-index:1}.orb{position:fixed;width:280px;height:280px;border-radius:50%;filter:blur(55px);opacity:.28;pointer-events:none}.orb-a{background:#22d3ee;top:-110px;right:-70px}.orb-b{background:#a855f7;bottom:-130px;left:-100px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 4px 22px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#5eead4,#38bdf8);color:#04131d;box-shadow:0 0 30px #38bdf877}.status{font-size:12px;color:#a8bbcf;border:1px solid #315878;border-radius:999px;padding:8px 12px;background:#0b192b99}
+.card{background:linear-gradient(145deg,#11243acc,#0b1728cc);border:1px solid #31587899;border-radius:24px;padding:24px;margin:16px 0;box-shadow:0 18px 50px #0007,inset 0 1px #ffffff12;backdrop-filter:blur(18px)}
+.hero-card{padding:32px 28px;position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #67e8f955;border-radius:50%;right:-35px;top:-60px;box-shadow:0 0 0 18px #67e8f911,0 0 0 38px #67e8f908}
+h1{font-size:clamp(34px,6vw,64px);line-height:1;margin:8px 0 12px;color:#7ff7df;letter-spacing:-2px}h2{margin-top:0;font-size:22px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;color:#6ee7f9;font-weight:800}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.hero-meta span{font-size:12px;color:#b7cce0;padding:8px 11px;border-radius:999px;background:#071323aa;border:1px solid #315878}
+.muted{color:#a9bad0}.warning{border-left:4px solid #ffd166;padding:12px 0 12px 14px;color:#ffe6a5;background:#3a2b0c33;border-radius:0 10px 10px 0}
+textarea{width:100%;min-height:170px;background:#06101e;color:#eaf4ff;border:1px solid #3b688b;border-radius:14px;padding:14px;box-sizing:border-box;font:14px ui-monospace,SFMono-Regular,Consolas,monospace;line-height:1.5;box-shadow:inset 0 0 25px #0005}
+button{background:linear-gradient(135deg,#5eead4,#38bdf8);color:#03131d;border:0;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer;margin-top:12px;box-shadow:0 10px 26px #22d3ee33;transition:transform .2s,box-shadow .2s}button:hover{transform:translateY(-2px);box-shadow:0 14px 30px #22d3ee55}
+#result{display:none}.balls{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}.ball{width:68px;height:68px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe88a,#e58a1d);color:#351b00;font-size:22px;font-weight:900;transform:rotate(-4deg);box-shadow:inset -7px -8px 13px #983d00aa,0 10px 24px #0008,0 0 28px #ffd16655}.ball:nth-child(even){transform:rotate(4deg)}.special{background:linear-gradient(145deg,#ff9eb5,#b51d55);color:white;box-shadow:inset -7px -8px 13px #6c1239aa,0 10px 24px #0008,0 0 30px #fb718555}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:#071323aa;border:1px solid #315878;border-radius:14px;padding:14px}.stat b{display:block;color:#7ff7df;font-size:24px;margin-top:4px}
 small{color:#8fa6bd}
 .ai-panel{margin-top:18px;border:1px solid #3b6c8d;border-radius:14px;background:#0a1727;overflow:hidden}
 .ai-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer}
@@ -25,8 +27,9 @@ small{color:#8fa6bd}
 </style>
 </head>
 <body>
-<div class="card">
-<h1>Power 6/55 AI</h1>
+<div class="orb orb-a"></div><div class="orb orb-b"></div><main class="shell"><header class="topbar"><div class="brand"><span class="brand-mark">✦</span><span>POWER LAB / 6·55</span></div><span class="status">● Phân tích trực tiếp</span></header>
+<div class="card hero-card"><div class="eyebrow">Statistical playground</div>
+<h1>Power 6/55 AI</h1><div class="hero-meta"><span>Glass intelligence</span><span>History aware</span><span>Entertainment only</span></div>
 <p class="muted">Phân tích thống kê minh bạch từ dữ liệu lịch sử.</p>
 <p class="warning">Không thể dự đoán chắc chắn tương lai hoặc đảm bảo trúng thưởng. Chỉ dùng cho nghiên cứu và giải trí.</p>
 </div>
@@ -86,5 +89,6 @@ function predict(draws){
 document.querySelector('#aiToggle').onclick=()=>document.querySelector('#aiPanel').classList.toggle('open');
 document.querySelector('#run').onclick=()=>{try{const draws=parse(document.querySelector('#csv').value),r=predict(draws);document.querySelector('#result').style.display='block';document.querySelector('#balls').innerHTML=r.main.map(n=>'<span class="ball">'+String(n).padStart(2,'0')+'</span>').join('')+'<span class="ball special">'+String(r.special).padStart(2,'0')+'</span>';document.querySelector('#count').textContent=draws.length;document.querySelector('#sum').textContent=r.main.reduce((a,b)=>a+b,0);document.querySelector('#special').textContent=String(r.special).padStart(2,'0');document.querySelector('#note').textContent='6 bóng vàng là bộ số chính; bóng hồng là số đặc biệt. Kết quả thay đổi theo dữ liệu và tính ngẫu nhiên.';document.querySelector('#aiPanel').classList.add('open');document.querySelector('#aiStatus').innerHTML='AI đang bàn luận<span class="typing"></span>';document.querySelector('#aiText').textContent='';setTimeout(()=>{document.querySelector('#aiStatus').textContent='AI đã phân tích xong.';document.querySelector('#aiText').textContent=discuss(r,draws)},650)}catch(e){alert(e.message)}};
 </script>
+</main>
 </body>
 </html>
