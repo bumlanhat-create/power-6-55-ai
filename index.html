@@ -12,7 +12,7 @@ body{max-width:1120px;margin:0 auto;padding:20px 16px;background:radial-gradient
 .card{background:linear-gradient(145deg,#11243acc,#0b1728cc);border:1px solid #31587899;border-radius:24px;padding:24px;margin:16px 0;box-shadow:0 18px 50px #0007,inset 0 1px #ffffff12;backdrop-filter:blur(18px)}
 .hero-card{padding:32px 28px;position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #67e8f955;border-radius:50%;right:-35px;top:-60px;box-shadow:0 0 0 18px #67e8f911,0 0 0 38px #67e8f908}
 h1{font-size:clamp(34px,6vw,64px);line-height:1;margin:8px 0 12px;color:#7ff7df;letter-spacing:-2px}h2{margin-top:0;font-size:22px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;color:#6ee7f9;font-weight:800}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.hero-meta span{font-size:12px;color:#b7cce0;padding:8px 11px;border-radius:999px;background:#071323aa;border:1px solid #315878}
-.muted{color:#a9bad0}.warning{border-left:4px solid #ffd166;padding:12px 0 12px 14px;color:#ffe6a5;background:#3a2b0c33;border-radius:0 10px 10px 0}.reference-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.reference-tile{background:#071323aa;border:1px solid #315878;border-radius:16px;padding:14px}.reference-tile b{display:block;color:#7ff7df;font-size:20px;margin-top:5px}.reference-tile span{color:#8fa6bd;font-size:12px}.source-badge{display:inline-flex;align-items:center;gap:7px;border:1px solid #3b688b;border-radius:999px;padding:7px 10px;color:#bdefff;background:#071323aa;font-size:12px}@media(max-width:680px){.reference-grid{grid-template-columns:1fr}.hero-card{padding:25px 20px}}
+.muted{color:#a9bad0}.warning{border-left:4px solid #ffd166;padding:12px 0 12px 14px;color:#ffe6a5;background:#3a2b0c33;border-radius:0 10px 10px 0}.reference-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.reference-tile{background:#071323aa;border:1px solid #315878;border-radius:16px;padding:14px}.reference-tile b{display:block;color:#7ff7df;font-size:20px;margin-top:5px}.reference-tile span{color:#8fa6bd;font-size:12px}.source-badge{display:inline-flex;align-items:center;gap:7px;border:1px solid #3b688b;border-radius:999px;padding:7px 10px;color:#bdefff;background:#071323aa;font-size:12px}.pick-grid{display:grid;grid-template-columns:repeat(11,1fr);gap:8px;margin:16px 0}.pick{min-height:44px;border:1px solid #315878;background:#071323;color:#dff8ff;border-radius:12px;font-weight:800;cursor:pointer}.pick:hover{border-color:#5eead4;transform:translateY(-1px)}.pick.selected{background:linear-gradient(135deg,#5eead4,#38bdf8);color:#04131d;border-color:#8ffff0;box-shadow:0 0 18px #5eead466}.pick-actions{display:flex;gap:10px;flex-wrap:wrap}.ghost{background:#10253a;color:#bdefff;border:1px solid #3b688b;box-shadow:none}.emotion{font-size:22px;margin-right:6px}@media(max-width:680px){.pick-grid{grid-template-columns:repeat(6,1fr)}}@media(max-width:680px){.reference-grid{grid-template-columns:1fr}.hero-card{padding:25px 20px}}
 .workflow{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.step-label{color:#6ee7f9;text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800}.collector-input{width:100%;box-sizing:border-box;background:#06101e;color:#eaf4ff;border:1px solid #3b688b;border-radius:12px;padding:12px;margin:8px 0;font:14px system-ui}textarea{width:100%;min-height:170px;background:#06101e;color:#eaf4ff;border:1px solid #3b688b;border-radius:14px;padding:14px;box-sizing:border-box;font:14px ui-monospace,SFMono-Regular,Consolas,monospace;line-height:1.5;box-shadow:inset 0 0 25px #0005}
 button{background:linear-gradient(135deg,#5eead4,#38bdf8);color:#03131d;border:0;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer;margin-top:12px;box-shadow:0 10px 26px #22d3ee33;transition:transform .2s,box-shadow .2s}button:hover{transform:translateY(-2px);box-shadow:0 14px 30px #22d3ee55}
 #result{display:none}.balls{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}.ball{width:68px;height:68px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe88a,#e58a1d);color:#351b00;font-size:22px;font-weight:900;transform:rotate(-4deg);box-shadow:inset -7px -8px 13px #983d00aa,0 10px 24px #0008,0 0 28px #ffd16655}.ball:nth-child(even){transform:rotate(4deg)}.special{background:linear-gradient(145deg,#ff9eb5,#b51d55);color:white;box-shadow:inset -7px -8px 13px #6c1239aa,0 10px 24px #0008,0 0 30px #fb718555}
@@ -37,7 +37,7 @@ small{color:#8fa6bd}
 <div class="card">
 <div class="step-label">01 / Thu thập dữ liệu</div>
 <h2>Kho dữ liệu lịch sử</h2>
-<p class="muted">Dán CSV hoặc dữ liệu kết quả đã cào từ nguồn của bạn. URL tự động cần API/CORS được cho phép.</p>
+<p class="muted">Dữ liệu lịch sử ứng dụng tự nạp từ kho GitHub. Bạn chỉ cần chỉnh ô này nếu muốn thay bằng CSV riêng.</p>
 <span class="source-badge">◉ Nguồn lịch sử tự động từ GitHub</span><input id="sourceUrl" class="collector-input" value="https://xemnhanh.vn/thong-ke/vietlott/power655/theo-ky" aria-label="Nguồn dữ liệu hoặc URL ghi chú">
 <textarea id="rawData" class="collector-input" placeholder="Dán CSV vào đây..."></textarea>
 <button id="collect">Chuẩn hóa và lưu dữ liệu</button>
@@ -50,11 +50,19 @@ small{color:#8fa6bd}
 <textarea id="csv"></textarea>
 <button id="run">Phân tích và tạo bộ số tham khảo</button>
 </div>
+<div class="card">
+<div class="step-label">03 / Chọn số</div>
+<h2>Chọn 6 số bạn thích <span class="emotion">✨</span></h2>
+<p class="muted">Chạm vào các bóng số để tạo bộ riêng. Số hồng đặc biệt vẫn được phân tích riêng.</p>
+<div id="pickGrid" class="pick-grid"></div>
+<div class="pick-actions"><button id="pickRandom" class="ghost">🎲 Gợi ý nhanh</button><button id="pickClear" class="ghost">Xóa lựa chọn</button><button id="pickRun">💬 Bàn luận bộ số đã chọn</button></div>
+<p id="pickStatus" class="muted">Đã chọn 0/6 số.</p>
+</div>
 <div id="result" class="card">
 <h2>Kết quả tham khảo</h2>
 <div id="balls" class="balls"></div>
 <div class="stats"><div class="stat">Số kỳ dữ liệu<b id="count">—</b></div><div class="stat">Tổng bộ số<b id="sum">—</b></div><div class="stat">Số đặc biệt<b id="special">—</b></div></div>
-<p id="note" class="muted"></p><div id="aiPanel" class="ai-panel"><div class="ai-head" id="aiToggle"><strong>✦ AI bàn luận về bộ số</strong><span class="chevron">⌄</span></div><div class="ai-body"><p id="aiStatus">AI đang chờ kết quả phân tích.</p><p id="aiText"></p><small>Đây là diễn giải tự động từ thống kê, không phải lời tiên tri hay khuyến nghị mua vé.</small></div></div>
+<p id="note" class="muted"></p><div id="aiPanel" class="ai-panel"><div class="ai-head" id="aiToggle"><strong>✦ AI bàn luận về bộ số 🤖</strong><span class="chevron">⌄</span></div><div class="ai-body"><p id="aiStatus">AI đang chờ kết quả phân tích.</p><p id="aiText"></p><small>Đây là diễn giải tự động từ thống kê, không phải lời tiên tri hay khuyến nghị mua vé.</small></div></div>
 </div>
 <script>
 const sample=`date,n1,n2,n3,n4,n5,n6,special
@@ -76,6 +84,14 @@ fetch('data/power655_history.csv?ts='+Date.now())
    document.querySelector('#collectStatus').textContent='Đã tự nạp dữ liệu lịch sử từ kho GitHub.';
  })
  .catch(()=>{});
+const selected=new Set();
+const pickGrid=document.querySelector('#pickGrid');
+for(let n=1;n<=55;n++){const b=document.createElement('button');b.className='pick';b.type='button';b.textContent=String(n).padStart(2,'0');b.onclick=()=>{if(selected.has(n))selected.delete(n);else if(selected.size<6)selected.add(n);renderPick()};pickGrid.appendChild(b)}
+function renderPick(){pickGrid.querySelectorAll('.pick').forEach((b,i)=>b.classList.toggle('selected',selected.has(i+1)));document.querySelector('#pickStatus').textContent='Đã chọn '+selected.size+'/6 số.'+(selected.size===6?' Sẵn sàng để AI bàn luận ✨':'')}
+document.querySelector('#pickRandom').onclick=()=>{selected.clear();while(selected.size<6)selected.add(1+Math.floor(Math.random()*55));renderPick()};
+document.querySelector('#pickClear').onclick=()=>{selected.clear();renderPick()};
+document.querySelector('#pickRun').onclick=()=>{if(selected.size!==6){document.querySelector('#pickStatus').textContent='Hãy chọn đủ 6 số trước nhé 🙂';return}try{const draws=parse(document.querySelector('#csv').value),main=Array.from(selected).sort((a,b)=>a-b),special=Array.from({length:55},(_,i)=>i+1).sort((a,b)=>draws.filter(d=>d.special===b).length-draws.filter(d=>d.special===a).length)[0];const r={main,special};document.querySelector('#result').style.display='block';document.querySelector('#balls').innerHTML=r.main.map(n=>'<span class="ball">'+String(n).padStart(2,'0')+'</span>').join('')+'<span class="ball special">'+String(r.special).padStart(2,'0')+'</span>';document.querySelector('#count').textContent=draws.length;document.querySelector('#sum').textContent=main.reduce((a,b)=>a+b,0);document.querySelector('#special').textContent=String(special).padStart(2,'0');document.querySelector('#note').textContent='Bộ số do bạn chọn — AI chỉ phân tích mô tả, không thay đổi lựa chọn của bạn 💡';document.querySelector('#aiPanel').classList.add('open');document.querySelector('#aiStatus').textContent='AI đang suy nghĩ về bộ số này 🤔';document.querySelector('#aiText').textContent='';setTimeout(()=>{document.querySelector('#aiStatus').textContent='AI đã bàn luận xong 🎉';document.querySelector('#aiText').textContent=discuss(r,draws)+' Chúc bạn chơi vui và có trách nhiệm 🍀'},650)}catch(e){document.querySelector('#pickStatus').textContent=e.message}};
+renderPick();
 document.querySelector('#collect').onclick=()=>{
  try{const raw=document.querySelector('#rawData').value;parse(raw);document.querySelector('#csv').value=raw;localStorage.setItem('power655Data',raw);document.querySelector('#collectStatus').textContent='Đã chuẩn hóa và lưu '+(raw.trim().split(/\r?\n/).length-1)+' kỳ dữ liệu trên trình duyệt.'}
  catch(e){document.querySelector('#collectStatus').textContent=e.message}
