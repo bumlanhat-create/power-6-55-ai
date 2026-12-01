@@ -16,6 +16,12 @@ button:hover{filter:brightness(1.1)}
 #result{display:none}.balls{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.ball{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffdd72,#d97918);color:#351b00;font-size:20px;font-weight:800;box-shadow:inset -5px -6px 10px #983d00aa,0 4px 12px #0007}.special{background:linear-gradient(145deg,#ff8ba7,#b51d55);color:white}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#0a1727;border-radius:10px;padding:12px}.stat b{display:block;color:#66f0d2;font-size:20px}
 small{color:#8fa6bd}
+.ai-panel{margin-top:18px;border:1px solid #3b6c8d;border-radius:14px;background:#0a1727;overflow:hidden}
+.ai-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer}
+.ai-head strong{color:#66f0d2}.chevron{transition:transform .25s}.ai-panel.open .chevron{transform:rotate(180deg)}
+.ai-body{display:none;padding:0 16px 16px;line-height:1.65;color:#d7e6f5}.ai-panel.open .ai-body{display:block}
+.typing{display:inline-block;width:8px;height:8px;margin-left:5px;border-radius:50%;background:#66f0d2;animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.25;transform:translateY(-3px)}}
 </style>
 </head>
 <body>
@@ -34,7 +40,7 @@ small{color:#8fa6bd}
 <h2>Kết quả tham khảo</h2>
 <div id="balls" class="balls"></div>
 <div class="stats"><div class="stat">Số kỳ dữ liệu<b id="count">—</b></div><div class="stat">Tổng bộ số<b id="sum">—</b></div><div class="stat">Số đặc biệt<b id="special">—</b></div></div>
-<p id="note" class="muted"></p>
+<p id="note" class="muted"></p><div id="aiPanel" class="ai-panel"><div class="ai-head" id="aiToggle"><strong>✦ AI bàn luận về bộ số</strong><span class="chevron">⌄</span></div><div class="ai-body"><p id="aiStatus">AI đang chờ kết quả phân tích.</p><p id="aiText"></p><small>Đây là diễn giải tự động từ thống kê, không phải lời tiên tri hay khuyến nghị mua vé.</small></div></div>
 </div>
 <script>
 const sample=`date,n1,n2,n3,n4,n5,n6,special
@@ -53,6 +59,11 @@ function parse(text){
  if(!['n1','n2','n3','n4','n5','n6','special'].every(k=>k in pos)) throw Error('Thiếu cột bắt buộc.');
  return lines.map(line=>{const c=line.split(',');const main=[1,2,3,4,5,6].map(i=>Number(c[pos['n'+i]]));const special=Number(c[pos.special]);if(main.some(n=>!Number.isInteger(n)||n<1||n>55)||new Set(main).size!==6||!Number.isInteger(special)||special<1||special>55) throw Error('Có dòng dữ liệu không hợp lệ.');return {main,special};});
 }
+function discuss(result,draws){
+ const even=result.main.filter(n=>n%2===0).length, low=result.main.filter(n=>n<=27).length;
+ const repeated=result.main.filter(n=>draws.slice(-3).some(d=>d.main.includes(n)));
+ return 'Bộ '+result.main.map(n=>String(n).padStart(2,'0')).join(' – ')+' có '+even+' số chẵn và '+(6-even)+' số lẻ; '+low+' số nằm ở nửa thấp của dải 1–55. '+(repeated.length?'Một vài số xuất hiện lại gần đây: '+repeated.join(', ')+'.':'Không có số nào lặp trong ba kỳ gần nhất.')+' Số đặc biệt tham khảo là '+String(result.special).padStart(2,'0')+'. AI chỉ đang mô tả mẫu dữ liệu, không khẳng định kết quả tương lai.';
+}
 function predict(draws){
  const score=Array(56).fill(0), special=Array(56).fill(0);
  draws.forEach((d,i)=>{const w=1+(i+1)/draws.length;d.main.forEach(n=>score[n]+=w);special[d.special]++});
@@ -61,7 +72,8 @@ function predict(draws){
  const specialPick=Array.from({length:55},(_,i)=>i+1).sort((a,b)=>(special[b]-special[a])||(score[b]-score[a]))[0];
  return {main:chosen.sort((a,b)=>a-b),special:specialPick};
 }
-document.querySelector('#run').onclick=()=>{try{const draws=parse(document.querySelector('#csv').value),r=predict(draws);document.querySelector('#result').style.display='block';document.querySelector('#balls').innerHTML=r.main.map(n=>'<span class="ball">'+String(n).padStart(2,'0')+'</span>').join('')+'<span class="ball special">'+String(r.special).padStart(2,'0')+'</span>';document.querySelector('#count').textContent=draws.length;document.querySelector('#sum').textContent=r.main.reduce((a,b)=>a+b,0);document.querySelector('#special').textContent=String(r.special).padStart(2,'0');document.querySelector('#note').textContent='6 bóng vàng là bộ số chính; bóng hồng là số đặc biệt. Kết quả thay đổi theo dữ liệu và tính ngẫu nhiên.'}catch(e){alert(e.message)}};
+document.querySelector('#aiToggle').onclick=()=>document.querySelector('#aiPanel').classList.toggle('open');
+document.querySelector('#run').onclick=()=>{try{const draws=parse(document.querySelector('#csv').value),r=predict(draws);document.querySelector('#result').style.display='block';document.querySelector('#balls').innerHTML=r.main.map(n=>'<span class="ball">'+String(n).padStart(2,'0')+'</span>').join('')+'<span class="ball special">'+String(r.special).padStart(2,'0')+'</span>';document.querySelector('#count').textContent=draws.length;document.querySelector('#sum').textContent=r.main.reduce((a,b)=>a+b,0);document.querySelector('#special').textContent=String(r.special).padStart(2,'0');document.querySelector('#note').textContent='6 bóng vàng là bộ số chính; bóng hồng là số đặc biệt. Kết quả thay đổi theo dữ liệu và tính ngẫu nhiên.';document.querySelector('#aiPanel').classList.add('open');document.querySelector('#aiStatus').innerHTML='AI đang bàn luận<span class="typing"></span>';document.querySelector('#aiText').textContent='';setTimeout(()=>{document.querySelector('#aiStatus').textContent='AI đã phân tích xong.';document.querySelector('#aiText').textContent=discuss(r,draws)},650)}catch(e){alert(e.message)}};
 </script>
 </body>
 </html>
