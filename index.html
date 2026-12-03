@@ -109,8 +109,8 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-v
 </div>
 <div class="robot-report" id="robotReport" hidden><div class="robot-report-title">📋 BIÊN BẢN HỌP PHÒNG BAN</div><div id="robotReportList" class="report-grid"></div></div>
 <div class="card ticket-lab-card">
-<div class="ticket-lab-head"><div><div class="adventure3d-kicker">LUCKY OPS / TICKET SIMULATION</div><h2>Robot Ticket League ✦</h2></div><div class="three-badge">4 ROBOT · 1.000+ VÉ</div></div>
-<p class="muted">Cho mỗi robot mua tối thiểu 1.000 vé mô phỏng, đối chiếu với một bộ Power 6/55 giả lập và thăng chức robot có thành tích cao nhất.</p>
+<div class="ticket-lab-head"><div><div class="adventure3d-kicker">LUCKY OPS / TICKET SIMULATION</div><h2>Robot Ticket League ✦</h2></div><div class="three-badge">12 NHÂN VIÊN · 1.000+ VÉ</div></div>
+<p class="muted">Cho đội 12 nhân viên robot mua tối thiểu 1.000 vé mô phỏng mỗi người, rà soát và đối chiếu với một bộ Power 6/55 giả lập; người có thành tích cao nhất sẽ được thăng chức.</p>
 <div class="ticket-command"><label for="robotTicketCount">Số vé / robot <input id="robotTicketCount" type="number" min="1000" max="5000" step="100" value="1000"></label><button id="runRobotLottery">🎟️ Mô phỏng mua vé</button><span id="robotLotteryStatus" class="adventure3d-status">Chưa mở phiên mô phỏng.</span></div>
 <div class="ticket-draw"><span>BỘ SỐ ĐỐI CHIẾU</span><strong id="robotDrawNumbers">—</strong></div>
 <div id="robotLotteryResults" class="ticket-results" hidden></div>
@@ -425,7 +425,15 @@ const robotTicketProfiles=[
  {name:'NOVA-01',role:'Điều phối',color:'#19b8d0'},
  {name:'ATLAS-02',role:'Xử lý',color:'#f28b3d'},
  {name:'MIRA-03',role:'Kiểm duyệt',color:'#8b74dc'},
- {name:'ZEN-04',role:'Hồi sức',color:'#62bd54'}
+ {name:'ZEN-04',role:'Hồi sức',color:'#62bd54'},
+ {name:'SCOUT-05',role:'Thu thập vé',color:'#eab308'},
+ {name:'SENTRY-06',role:'Đối soát',color:'#f43f5e'},
+ {name:'PULSE-07',role:'Phân tầng',color:'#06b6d4'},
+ {name:'ORBIT-08',role:'Quét dữ liệu',color:'#a78bfa'},
+ {name:'LYRA-09',role:'Kiểm định',color:'#fb7185'},
+ {name:'VECTOR-10',role:'Tổng hợp',color:'#22c55e'},
+ {name:'ECHO-11',role:'Rà lỗi',color:'#f59e0b'},
+ {name:'NEXUS-12',role:'Hội đồng',color:'#14b8a6'}
 ];
 function randomTicket(){const a=[];while(a.length<6){const n=1+Math.floor(Math.random()*55);if(!a.includes(n))a.push(n)}return a.sort((x,y)=>x-y)}
 function countMatches(ticket,draw){let hits=0;ticket.forEach(n=>{if(draw.includes(n))hits++});return hits}
