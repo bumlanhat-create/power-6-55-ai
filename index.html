@@ -304,7 +304,7 @@ async function start3DAdventure(){
   document.querySelector('#game3dSpeed2').onclick=()=>{sim.speed=2;status.textContent='Tốc độ mô phỏng: 2×';};
   document.querySelector('#game3dStart').onclick=()=>{if(sim.running||sim.finished)return;sim.running=true;sim.paused=false;pauseButton.disabled=false;document.querySelector('#game3dSpeed1').disabled=false;document.querySelector('#game3dSpeed2').disabled=false;status.textContent='Phòng ban đã mở — các robot đang nhận nhiệm vụ.'};
   for(let i=0;i<3;i++)spawnTask();selectAgent(0);resize();updateDashboard();resetCamera();status.textContent='Bản đồ phòng ban đã sẵn sàng. Bấm “Bắt đầu mô phỏng”.';game3dBooted=true;requestAnimationFrame(animate);
- }catch(e){game3dStarted=false;button.disabled=false;status.textContent='WebGL/CDN không khả dụng — hãy dùng game 2D dự phòng bên dưới.';console.error(e)}
+ }catch(e){game3dStarted=false;button.disabled=false;status.textContent='WebGL/CDN không khả dụng: '+(e&&e.message?e.message:'lỗi khởi tạo')+' — hãy dùng game 2D dự phòng bên dưới.';console.error(e)}
 }
 document.querySelector('#game3dStart').onclick=start3DAdventure;
 const gameCanvas=document.querySelector('#adventureCanvas'),gameCtx=gameCanvas.getContext('2d'),gameState={running:false,health:3,collected:0,numbers:[],keys:new Set(),crystals:[],shadows:[],particles:[],last:0,won:false};
