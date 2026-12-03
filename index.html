@@ -422,24 +422,52 @@ document.querySelector('#aiToggle').onclick=()=>document.querySelector('#aiPanel
 document.querySelector('#run').onclick=()=>{try{const draws=parse(document.querySelector('#csv').value),r=predict(draws);document.querySelector('#result').style.display='block';document.querySelector('#balls').innerHTML=r.main.map(n=>'<span class="ball">'+String(n).padStart(2,'0')+'</span>').join('')+'<span class="ball special">'+String(r.special).padStart(2,'0')+'</span>';document.querySelector('#count').textContent=draws.length;document.querySelector('#sum').textContent=r.main.reduce((a,b)=>a+b,0);document.querySelector('#special').textContent=String(r.special).padStart(2,'0');document.querySelector('#note').textContent='6 bóng vàng là bộ số chính; bóng hồng là số đặc biệt. Kết quả thay đổi theo dữ liệu và tính ngẫu nhiên.';document.querySelector('#aiPanel').classList.add('open');document.querySelector('#aiStatus').innerHTML='AI đang bàn luận<span class="typing"></span>';document.querySelector('#aiText').textContent='';setTimeout(()=>{document.querySelector('#aiStatus').textContent='AI đã phân tích xong.';document.querySelector('#aiText').textContent=discuss(r,draws)},650)}catch(e){alert(e.message)}};
 
 const robotTicketProfiles=[
- {name:'NOVA-01',role:'Điều phối',color:'#19b8d0'},
- {name:'ATLAS-02',role:'Xử lý',color:'#f28b3d'},
- {name:'MIRA-03',role:'Kiểm duyệt',color:'#8b74dc'},
- {name:'ZEN-04',role:'Hồi sức',color:'#62bd54'},
- {name:'SCOUT-05',role:'Thu thập vé',color:'#eab308'},
- {name:'SENTRY-06',role:'Đối soát',color:'#f43f5e'},
- {name:'PULSE-07',role:'Phân tầng',color:'#06b6d4'},
- {name:'ORBIT-08',role:'Quét dữ liệu',color:'#a78bfa'},
- {name:'LYRA-09',role:'Kiểm định',color:'#fb7185'},
- {name:'VECTOR-10',role:'Tổng hợp',color:'#22c55e'},
- {name:'ECHO-11',role:'Rà lỗi',color:'#f59e0b'},
- {name:'NEXUS-12',role:'Hội đồng',color:'#14b8a6'}
+ {name:'NOVA-01',role:'Điều phối',strategy:'Tần suất lịch sử',color:'#19b8d0'},
+ {name:'ATLAS-02',role:'Xử lý',strategy:'Cân bằng chẵn/lẻ',color:'#f28b3d'},
+ {name:'MIRA-03',role:'Kiểm duyệt',strategy:'Nhịp gần đây',color:'#8b74dc'},
+ {name:'ZEN-04',role:'Hồi sức',strategy:'Dải ít xuất hiện',color:'#62bd54'},
+ {name:'SCOUT-05',role:'Thu thập vé',strategy:'Quét lịch sử',color:'#eab308'},
+ {name:'SENTRY-06',role:'Đối soát',strategy:'Kiểm tra chéo',color:'#f43f5e'},
+ {name:'PULSE-07',role:'Phân tầng',strategy:'Xác suất trộn',color:'#06b6d4'},
+ {name:'ORBIT-08',role:'Quét dữ liệu',strategy:'Trải đều 01–55',color:'#a78bfa'},
+ {name:'LYRA-09',role:'Kiểm định',strategy:'Ưu tiên gần đây',color:'#fb7185'},
+ {name:'VECTOR-10',role:'Tổng hợp',strategy:'Đồng thuận đội',color:'#22c55e'},
+ {name:'ECHO-11',role:'Rà lỗi',strategy:'Phản biện số nóng',color:'#f59e0b'},
+ {name:'NEXUS-12',role:'Hội đồng',strategy:'Hợp nhất tín hiệu',color:'#14b8a6'}
 ];
 function randomTicket(){const a=[];while(a.length<6){const n=1+Math.floor(Math.random()*55);if(!a.includes(n))a.push(n)}return a.sort((x,y)=>x-y)}
 function countMatches(ticket,draw){let hits=0;ticket.forEach(n=>{if(draw.includes(n))hits++});return hits}
+function buildTicketStats(){
+ let draws=[];try{draws=parse(document.querySelector('#csv').value)}catch(e){}
+ const freq=Array(56).fill(1),recent=Array(56).fill(0),maxRecent=Math.max(1,draws.length);
+ draws.forEach((d,index)=>d.main.forEach(n=>{freq[n]++;recent[n]+=index+1}));
+ return {draws,freq,recent,maxRecent,maxFreq:Math.max(...freq)}
+}
+function weightedPick(pool,weight){
+ const total=pool.reduce((sum,n)=>sum+Math.max(.05,weight(n)),0);let roll=Math.random()*total;
+ for(const n of pool){roll-=Math.max(.05,weight(n));if(roll<=0)return n}
+ return pool[pool.length-1]
+}
+function smartTicket(profile,stats){
+ const chosen=[],pool=[...Array(55)].map((_,i)=>i+1),usedRanges=new Set(),mode=profile.strategy||'Đồng thuận đội';
+ while(chosen.length<6&&pool.length){
+  const weight=n=>{
+   let value=1+stats.freq[n];
+   if(/Tần suất|Quét lịch sử/.test(mode))value*=1+stats.freq[n]*.35;
+   if(/Nhịp|gần đây|Ưu tiên/.test(mode))value*=1+stats.recent[n]/Math.max(1,stats.maxRecent)*1.5;
+   if(/ít xuất hiện|Phản biện/.test(mode))value*=1+(stats.maxFreq-stats.freq[n])*.35;
+   if(/Trải đều/.test(mode)){const bucket=Math.floor((n-1)/11);if(!usedRanges.has(bucket))value*=2.8}
+   if(/Cân bằng/.test(mode)){const evens=chosen.filter(x=>x%2===0).length;if(evens<3&&n%2===0)value*=1.7;if(evens>=3&&n%2!==0)value*=1.7}
+   if(/trộn|Đồng thuận|Hợp nhất|Kiểm tra/.test(mode))value*=.8+Math.random()*.8;
+   return value
+  };
+  const n=weightedPick(pool,weight),index=pool.indexOf(n);chosen.push(n);pool.splice(index,1);usedRanges.add(Math.floor((n-1)/11))
+ }
+ return chosen.sort((a,b)=>a-b)
+}
 function renderRobotLottery(){
  const input=document.querySelector('#robotTicketCount'),roundInput=document.querySelector('#robotTicketRounds'),status=document.querySelector('#robotLotteryStatus'),resultsNode=document.querySelector('#robotLotteryResults'),promotion=document.querySelector('#robotPromotion');
- const startLimit=Math.max(1000,Math.min(5000,Number.parseInt(input.value,10)||1000)),rounds=Math.max(1,Math.min(50,Number.parseInt(roundInput.value,10)||10)),maxLimit=5000,step=10;
+ const stats=buildTicketStats();const startLimit=Math.max(1000,Math.min(5000,Number.parseInt(input.value,10)||1000)),rounds=Math.max(1,Math.min(50,Number.parseInt(roundInput.value,10)||10)),maxLimit=5000,step=10;
  input.value=startLimit;roundInput.value=rounds;
  const tiers={6:10000,5:500,4:50,3:5},states=robotTicketProfiles.map(profile=>({...profile,limit:startLimit,ticketWins:0,points:0,best:0,totalTickets:0,totalMatches:0,hits:{3:0,4:0,5:0,6:0},boosts:0,penalties:0,eliminated:false}));
  let lastDraw=randomTicket();
@@ -447,14 +475,14 @@ function renderRobotLottery(){
   const roundDraw=randomTicket();lastDraw=roundDraw;
   states.filter(s=>!s.eliminated).forEach(state=>{
    const purchase=Math.min(startLimit,state.limit);let roundWins=0;
-   for(let i=0;i<purchase;i++){const match=countMatches(randomTicket(),roundDraw);state.totalTickets++;state.totalMatches+=match;state.best=Math.max(state.best,match);if(tiers[match]){state.hits[match]++;state.ticketWins++;roundWins++;state.points+=tiers[match]}}
+   for(let i=0;i<purchase;i++){const match=countMatches(smartTicket(state,stats),roundDraw);state.totalTickets++;state.totalMatches+=match;state.best=Math.max(state.best,match);if(tiers[match]){state.hits[match]++;state.ticketWins++;roundWins++;state.points+=tiers[match]}}
    if(roundWins>0){state.limit=Math.min(maxLimit,state.limit+step);state.boosts++}else{state.limit=Math.max(0,state.limit-step);state.penalties++;if(state.limit===0)state.eliminated=true}
   })
  }
  const ranked=[...states].sort((a,b)=>(Number(a.eliminated)-Number(b.eliminated))||b.points-a.points||b.ticketWins-a.ticketWins||b.best-a.best);
  const winner=ranked.find(r=>!r.eliminated&&r.ticketWins>0);
  document.querySelector('#robotDrawNumbers').textContent=lastDraw.map(n=>String(n).padStart(2,'0')).join(' · ')+' / 6 số · lượt cuối';
- resultsNode.innerHTML=ranked.map((r,i)=>'<article class="ticket-result '+(i===0&&!r.eliminated?'winner ':'')+(r.eliminated?'eliminated':'')+'" style="--robot-color:'+r.color+'"><div class="ticket-result-top"><i></i><b>#'+(i+1)+' '+r.name+'</b><em>'+(r.eliminated?'BỊ LOẠI':r.role)+'</em></div><strong>'+r.points.toLocaleString('vi-VN')+' điểm</strong><small>'+r.totalTickets.toLocaleString('vi-VN')+' vé đã rà · '+r.ticketWins+' vé trúng · tốt nhất '+r.best+'/6<br>6 số: '+r.hits[6]+' · 5 số: '+r.hits[5]+' · 4 số: '+r.hits[4]+' · 3 số: '+r.hits[3]+'<br>Hạn mức cuối: '+r.limit.toLocaleString('vi-VN')+'/'+maxLimit.toLocaleString('vi-VN')+' · tăng '+(r.boosts*step)+' · trừ '+(r.penalties*step)+'</small></article>').join('');
+ resultsNode.innerHTML=ranked.map((r,i)=>'<article class="ticket-result '+(i===0&&!r.eliminated?'winner ':'')+(r.eliminated?'eliminated':'')+'" style="--robot-color:'+r.color+'"><div class="ticket-result-top"><i></i><b>#'+(i+1)+' '+r.name+'</b><em>'+(r.eliminated?'BỊ LOẠI':r.role)+'</em></div><strong>'+r.points.toLocaleString('vi-VN')+' điểm</strong><small>'+r.totalTickets.toLocaleString('vi-VN')+' vé đã rà · '+r.ticketWins+' vé trúng · tốt nhất '+r.best+'/6<br>6 số: '+r.hits[6]+' · 5 số: '+r.hits[5]+' · 4 số: '+r.hits[4]+' · 3 số: '+r.hits[3]+'<br>Chiến lược: '+r.strategy+'<br>Hạn mức cuối: '+r.limit.toLocaleString('vi-VN')+'/'+maxLimit.toLocaleString('vi-VN')+' · tăng '+(r.boosts*step)+' · trừ '+(r.penalties*step)+'</small></article>').join('');
  resultsNode.hidden=false;
  if(winner){promotion.innerHTML='<b>🏅 THĂNG CHỨC: '+winner.name+'</b><span>'+winner.role+' → Giám đốc vận hành may mắn · hạn mức mới '+winner.limit.toLocaleString('vi-VN')+' vé.</span>'}else{promotion.innerHTML='<b>⚠️ CHƯA CÓ THĂNG CHỨC</b><span>Không có nhân viên còn hoạt động đạt vé trúng trong phiên này.</span>'}
  promotion.hidden=false;status.textContent='Đã rà '+(states.reduce((sum,s)=>sum+s.totalTickets,0)).toLocaleString('vi-VN')+' vé trong '+rounds+' lượt · trần mỗi nhân viên '+maxLimit.toLocaleString('vi-VN')+'.'
