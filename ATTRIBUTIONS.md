@@ -10,3 +10,6 @@ The Lucky Draw countdown effect loads the MIT-licensed [patch-gg/pixelfx](https:
 ## Adventure game inspiration
 
 The Power Quest canvas mini-game is an independent implementation inspired by the game-canvas workflow described by [WhiteTowerAI/ohmygame](https://github.com/WhiteTowerAI/ohmygame). It does not copy OhMyGame source code or assets.
+## 3D runtime
+
+The Power Quest 3D mode loads [Three.js](https://github.com/mrdoob/three.js) from jsDelivr at runtime under its MIT license.
