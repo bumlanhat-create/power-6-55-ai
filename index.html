@@ -465,17 +465,18 @@ function smartTicket(profile,stats){
  }
  return chosen.sort((a,b)=>a-b)
 }
+function makeSmartTicketBank(profile,stats,size=256){const bank=[];for(let i=0;i<size;i++)bank.push(smartTicket(profile,stats));return bank}
 function renderRobotLottery(){
  const input=document.querySelector('#robotTicketCount'),roundInput=document.querySelector('#robotTicketRounds'),status=document.querySelector('#robotLotteryStatus'),resultsNode=document.querySelector('#robotLotteryResults'),promotion=document.querySelector('#robotPromotion');
- const stats=buildTicketStats();const startLimit=Math.max(1000,Math.min(5000,Number.parseInt(input.value,10)||1000)),rounds=Math.max(1,Math.min(50,Number.parseInt(roundInput.value,10)||10)),maxLimit=5000,step=10;
+ const stats=buildTicketStats();const startLimit=Math.max(1000,Math.min(5000,Number.parseInt(input.value,10)||1000)),rounds=Math.max(1,Math.min(20,Number.parseInt(roundInput.value,10)||10)),maxLimit=5000,step=10;
  input.value=startLimit;roundInput.value=rounds;
- const tiers={6:10000,5:500,4:50,3:5},states=robotTicketProfiles.map(profile=>({...profile,limit:startLimit,ticketWins:0,points:0,best:0,totalTickets:0,totalMatches:0,hits:{3:0,4:0,5:0,6:0},boosts:0,penalties:0,eliminated:false}));
+ const tiers={6:10000,5:500,4:50,3:5},states=robotTicketProfiles.map(profile=>({...profile,limit:startLimit,ticketWins:0,points:0,best:0,totalTickets:0,totalMatches:0,hits:{3:0,4:0,5:0,6:0},boosts:0,penalties:0,eliminated:false,ticketBank:makeSmartTicketBank(profile,stats)}));
  let lastDraw=randomTicket();
  for(let round=1;round<=rounds;round++){
   const roundDraw=randomTicket();lastDraw=roundDraw;
   states.filter(s=>!s.eliminated).forEach(state=>{
    const purchase=Math.min(startLimit,state.limit);let roundWins=0;
-   for(let i=0;i<purchase;i++){const match=countMatches(smartTicket(state,stats),roundDraw);state.totalTickets++;state.totalMatches+=match;state.best=Math.max(state.best,match);if(tiers[match]){state.hits[match]++;state.ticketWins++;roundWins++;state.points+=tiers[match]}}
+   for(let i=0;i<purchase;i++){const match=countMatches(state.ticketBank[(round*purchase+i)%state.ticketBank.length],roundDraw);state.totalTickets++;state.totalMatches+=match;state.best=Math.max(state.best,match);if(tiers[match]){state.hits[match]++;state.ticketWins++;roundWins++;state.points+=tiers[match]}}
    if(roundWins>0){state.limit=Math.min(maxLimit,state.limit+step);state.boosts++}else{state.limit=Math.max(0,state.limit-step);state.penalties++;if(state.limit===0)state.eliminated=true}
   })
  }
