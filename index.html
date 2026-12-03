@@ -73,6 +73,8 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-v
 .cage-balls{position:absolute;inset:22px;display:grid;grid-template-columns:repeat(7,1fr);align-content:center;gap:5px;transform:rotate(-6deg)}.cage-ball{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;border:1px solid #e0f2fe44;background:#12253a;color:#dbeafe;font:700 9px ui-monospace,SFMono-Regular,Consolas,monospace;box-shadow:inset 0 2px 4px #fff2,0 2px 6px #0008;transition:transform .25s,background .25s,color .25s,box-shadow .25s}.cage-ball.is-picked{background:linear-gradient(145deg,#fef08a,#fb923c);color:#261006;transform:scale(1.25);box-shadow:0 0 18px #facc15,0 0 34px #fb923c99;z-index:2}.cage-readout{position:absolute;z-index:5;left:50%;bottom:15px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 30px);padding:8px 12px;border:1px solid #a5f3fc66;border-radius:999px;background:#020617dd;backdrop-filter:blur(8px);white-space:nowrap}.cage-readout span{color:#a5f3fc;font:700 10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;overflow:hidden;text-overflow:ellipsis}.cage-readout strong{color:#fef3c7;font:800 16px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em}
 .cage-insights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.cage-insights div{padding:10px 11px;border:1px solid #ffffff18;border-radius:9px;background:#02061788}.cage-insights span{display:block;color:#94a3b8;font:10px ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;letter-spacing:.1em}.cage-insights b{display:block;margin-top:5px;color:#f8fafc;font:700 13px ui-monospace,SFMono-Regular,Consolas,monospace;line-height:1.35}
 .cage-stage.is-spinning .cage-robot{animation:cageOrbitPulse 1.1s ease-in-out infinite alternate;animation-delay:var(--delay)}@keyframes cageSpin{0%{transform:translate(-50%,-50%) rotate(0deg) scale(1)}45%{transform:translate(-50%,-50%) rotate(190deg) scale(1.04)}100%{transform:translate(-50%,-50%) rotate(360deg) scale(1)}}@keyframes cageRobotHop{to{transform:scale(1.18) translateY(-4px)}}@keyframes cageOrbitPulse{to{filter:brightness(1.45);box-shadow:0 0 18px var(--robot-color)}}@keyframes cageBlink{50%{opacity:.28}}@media(max-width:680px){.cage-stage{min-height:390px}.cage-grid{inset:20px 9px;grid-template-columns:repeat(3,minmax(60px,1fr));grid-template-rows:repeat(4,1fr)}.cage-robot{width:58px;height:52px}.cage-robot b{font-size:18px}.cage-robot small{font-size:8px}.cage-drum{width:min(52%,250px)}.cage-readout{bottom:10px}.cage-insights{grid-template-columns:1fr}.cage-live{font-size:9px}}
+
+.council-room{display:grid;grid-template-columns:.95fr 1.05fr;gap:10px;margin:14px 0;padding:12px;border:1px solid #f0abfc44;border-radius:12px;background:linear-gradient(110deg,#120d24cc,#091724dd);box-shadow:inset 0 1px #ffffff12}.council-kicker{color:#f0abfc;font:800 10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.14em}.council-title{margin-top:5px;color:#f8fafc;font-size:18px;font-weight:800}.council-roster{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.council-agent{padding:5px 7px;border:1px solid #ffffff1c;border-radius:999px;color:#aebbc7;background:#020617aa;font:700 9px ui-monospace,SFMono-Regular,Consolas,monospace;transition:.2s}.council-agent.is-active{color:#fff;background:var(--robot-color);border-color:#fff;box-shadow:0 0 16px var(--robot-color)}.council-conversation{display:grid;align-content:center;gap:7px;padding:12px;border-left:1px solid #ffffff1a}.council-status{color:#a5f3fc;font:700 10px ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;letter-spacing:.1em}.council-talk{color:#fef3c7;font-size:15px;font-weight:750;line-height:1.35}.council-log{display:grid;gap:4px;color:#b8c5d0;font:10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}.council-log span:before{content:"↳ ";color:#67e8f9}.cage-lower-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:10px;margin-top:10px}.history-analysis,.cage-audit-panel{padding:11px;border:1px solid #ffffff18;border-radius:10px;background:#02061788}.history-analysis-head{display:flex;justify-content:space-between;align-items:end;gap:8px}.history-analysis-head span,.cage-audit-panel>span{display:block;color:#67e8f9;font:800 10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em}.history-analysis-head b{display:block;margin-top:4px;color:#f8fafc;font-size:13px}.history-analysis-head small{color:#9aaebc;font:10px ui-monospace,SFMono-Regular,Consolas,monospace}.history-chart{display:grid;grid-template-columns:repeat(12,1fr);align-items:end;gap:5px;height:112px;margin-top:10px;padding:8px 4px 0;border-bottom:1px solid #ffffff24}.history-bar{display:grid;align-items:end;justify-items:center;gap:4px;height:100%;min-width:0}.history-bar i{display:block;width:100%;max-width:22px;min-height:7px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#f0abfc,#38bdf8);box-shadow:0 0 12px #38bdf855;transition:height .3s}.history-bar b{color:#e0f2fe;font:700 9px ui-monospace,SFMono-Regular,Consolas,monospace}.history-bar small{color:#8ea4b5;font:9px ui-monospace,SFMono-Regular,Consolas,monospace}.history-footer{display:flex;justify-content:space-between;gap:8px;margin-top:7px;color:#8ea4b5;font:9px ui-monospace,SFMono-Regular,Consolas,monospace}.history-footer strong{color:#d9f99d}.cage-audit-log{display:grid;gap:7px;margin-top:9px}.audit-line{padding:7px 8px;border-left:2px solid #f0abfc;border-radius:4px;background:#ffffff08;color:#cbd5e1;font:10px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace}.audit-line b{color:#fef3c7}.cage-audit-note{margin-top:9px;color:#7f93a6;font:9px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace}@media(max-width:720px){.council-room,.cage-lower-grid{grid-template-columns:1fr}.council-conversation{border-left:0;border-top:1px solid #ffffff1a;padding-top:10px}.history-chart{height:100px}.history-footer{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -120,12 +122,22 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-v
 <div class="card ticket-lab-card">
 <div class="ticket-lab-head"><div><div class="adventure3d-kicker">LUCKY OPS / TICKET SIMULATION</div><h2>Robot Ticket League ✦</h2></div><div class="three-badge">12 NHÂN VIÊN · 1.000+ VÉ</div></div>
 <p class="muted">Cho đội 12 nhân viên robot tự tính trọng số từ lịch sử Power 6/55, bước vào lồng quay, mua tối thiểu 1.000 vé mô phỏng mỗi người và đối chiếu với một bộ số giả lập; người có thành tích cao nhất sẽ được thăng chức.</p>
-<div class="ticket-command"><label for="robotTicketCount">Hạn mức khởi điểm <input id="robotTicketCount" type="number" min="1000" max="5000" step="100" value="1000"></label><label for="robotTicketRounds">Số lượt rà soát <input id="robotTicketRounds" type="number" min="1" max="50" step="1" value="10"></label><button id="runRobotLottery">🎟️ Mô phỏng mua vé</button><span id="robotLotteryStatus" class="adventure3d-status">Chưa mở phiên mô phỏng.</span></div>
+<div class="ticket-command"><label for="robotTicketCount">Hạn mức khởi điểm <input id="robotTicketCount" type="number" min="1000" max="5000" step="100" value="1000"></label><label for="robotTicketRounds">Số lượt rà soát <input id="robotTicketRounds" type="number" min="1" max="20" step="1" value="10"></label><button id="runRobotLottery">🎟️ Mô phỏng mua vé</button><span id="robotLotteryStatus" class="adventure3d-status">Chưa mở phiên mô phỏng.</span></div>
 
 <div class="draw-cage-card" id="drawCage">
 <div class="cage-head"><div><div class="adventure3d-kicker">LIVE DRAW CAGE / HISTORY SIGNAL</div><h3>Lồng quay số Power 6/55 ✦</h3></div><div class="cage-live">12 BOT ĐÃ VÀO LỒNG</div></div>
+
+<div class="council-room">
+<div><div class="council-kicker">ROBOT COUNCIL / PRE-DRAW BRIEFING</div><div class="council-title">Phòng họp chiến lược</div><div id="councilRoster" class="council-roster"></div></div>
+<div class="council-conversation"><span id="councilStatus" class="council-status">Đang chờ dữ liệu lịch sử</span><strong id="councilTalk" class="council-talk">Hội đồng sẽ bàn luận trước khi vào lồng.</strong><div id="councilLog" class="council-log"></div></div>
+</div>
 <div class="cage-stage" id="cageStage"><div class="cage-grid" id="cageRobots"></div><div class="cage-drum" id="cageDrum"><div class="cage-balls" id="cageBalls"></div></div><div class="cage-readout"><span id="cageCurrentStaff">Đang chờ đội bot</span><strong id="cageDrawSequence">— — — — — —</strong></div></div>
 <div class="cage-insights"><div><span>Kho lịch sử</span><b id="cageHistoryCount">Đang đọc dữ liệu…</b></div><div><span>Tín hiệu tần suất</span><b id="cageHotNumbers">—</b></div><div><span>Nhịp cân bằng</span><b id="cageBalance">—</b></div></div>
+
+<div class="cage-lower-grid">
+<div class="history-analysis"><div class="history-analysis-head"><div><span>HISTORY SIGNAL MAP</span><b>12 số được đọc lại từ kho Power 6/55</b></div><small id="cageHistoryMeta">Đang tính…</small></div><div id="cageHistoryChart" class="history-chart"></div><div class="history-footer"><span>Chiều cao = tín hiệu tần suất tham khảo</span><strong id="cageAuditSummary">—</strong></div></div>
+<div class="cage-audit-panel"><span>NHẬT KÝ HỘI ĐỒNG</span><div id="cageAuditLog" class="cage-audit-log"><div class="audit-line">Chưa có phiên mô phỏng.</div></div><div class="cage-audit-note">Mỗi dòng ghi lại quyết định của bot; không phải dự đoán chắc chắn.</div></div>
+</div>
 <p class="three-note">Bot dùng lịch sử để tạo bộ vé tham khảo; lồng quay chỉ tạo trải nghiệm trực quan. Mỗi lượt vẫn có ngẫu nhiên, không đảm bảo trúng thưởng.</p>
 </div>
 <div class="ticket-draw"><span>BỘ SỐ ĐỐI CHIẾU</span><strong id="robotDrawNumbers">—</strong></div>
@@ -192,7 +204,7 @@ fetch('data/power655_history.csv?ts='+Date.now())
  .then(t=>{
    document.querySelector('#rawData').value=t;
    document.querySelector('#csv').value=t;
-   document.querySelector('#collectStatus').textContent='Đã tự nạp dữ liệu lịch sử từ kho GitHub.';try{renderCharts(parse(t))}catch(e){}
+   document.querySelector('#collectStatus').textContent='Đã tự nạp dữ liệu lịch sử từ kho GitHub.';try{renderCharts(parse(t));if(typeof updateCageSignals==='function')updateCageSignals(buildTicketStats())}catch(e){}
  })
  .catch(()=>{});
 const selected=new Set();
@@ -483,6 +495,33 @@ function smartTicket(profile,stats){
 }
 function makeSmartTicketBank(profile,stats,size=256){const bank=[];for(let i=0;i<size;i++)bank.push(smartTicket(profile,stats));return bank}
 
+
+function historySignalScore(stats,n){return stats.freq[n]+stats.recent[n]*.02}
+function historySignalRank(stats){return [...Array(55)].map((_,i)=>i+1).sort((a,b)=>historySignalScore(stats,b)-historySignalScore(stats,a))}
+function renderHistoryChart(stats){
+ const node=document.querySelector('#cageHistoryChart');if(!node)return;
+ const ranked=historySignalRank(stats).slice(0,12),max=Math.max(1,...ranked.map(n=>historySignalScore(stats,n)));
+ node.innerHTML=ranked.map(n=>'<div class="history-bar" title="Số '+String(n).padStart(2,'0')+' · tín hiệu '+historySignalScore(stats,n).toFixed(1)+'"><i style="height:'+Math.max(10,Math.round(historySignalScore(stats,n)/max*82))+'px"></i><b>'+String(n).padStart(2,'0')+'</b><small>'+stats.freq[n]+'</small></div>').join('');
+ const meta=document.querySelector('#cageHistoryMeta'),summary=document.querySelector('#cageAuditSummary');
+ if(meta)meta.textContent=(stats.draws.length||0).toLocaleString('vi-VN')+' lượt đã đọc';
+ if(summary)summary.textContent='top: '+cageText(ranked.slice(0,3));
+}
+function renderCouncil(stats,active,message){
+ const roster=document.querySelector('#councilRoster'),status=document.querySelector('#councilStatus'),talk=document.querySelector('#councilTalk'),log=document.querySelector('#councilLog');
+ if(!roster||!status||!talk||!log)return;
+ if(!roster.childElementCount)roster.innerHTML=robotTicketProfiles.map((p,i)=>'<span class="council-agent" style="--robot-color:'+p.color+'">'+p.name+'</span>').join('');
+ roster.querySelectorAll('.council-agent').forEach((node,i)=>node.classList.toggle('is-active',i===active));
+ const ranked=historySignalRank(stats),lead=active>=0?robotTicketProfiles[active]:null;
+ status.textContent=message||'Hội đồng đang đọc lịch sử';
+ talk.textContent=lead?lead.name+' · '+lead.strategy:'Tín hiệu lịch sử đã sẵn sàng để các bot tranh luận.';
+ log.innerHTML=['Nóng: '+cageText(ranked.slice(0,3)),'Phản biện: '+cageText(ranked.slice(-3).sort((a,b)=>a-b)),'Quyết định: mỗi bot tạo vé theo chiến lược riêng'].map(x=>'<span>'+x+'</span>').join('');
+}
+function renderAuditLog(states,stats){
+ const node=document.querySelector('#cageAuditLog');if(!node)return;
+ const ranked=[...states].sort((a,b)=>b.points-a.points||b.best-a.best);
+ node.innerHTML=ranked.slice(0,4).map((r,i)=>'<div class="audit-line"><b>#'+(i+1)+' '+r.name+'</b> · '+r.strategy+'<br>'+r.points.toLocaleString('vi-VN')+' điểm · '+r.ticketWins+' vé trúng · hạn mức '+r.limit.toLocaleString('vi-VN')+'</div>').join('');
+ const summary=document.querySelector('#cageAuditSummary');if(summary)summary.textContent='đã ghi '+states.length+' hồ sơ bot';
+}
 let cageTimers=[],cageRun=0;
 function cageText(numbers){return numbers.map(n=>String(n).padStart(2,'0')).join(' · ')}
 function updateCageSignals(stats){
@@ -493,6 +532,7 @@ function updateCageSignals(stats){
  history.textContent=(stats.draws.length||0).toLocaleString('vi-VN')+' lượt Power 6/55';
  hot.textContent=cageText(top);
  balance.textContent=evens+' chẵn / '+(6-evens)+' lẻ · '+low+' thấp / '+(6-low)+' cao';
+ renderHistoryChart(stats);renderCouncil(stats,-1,'Đã đọc kho lịch sử · hội đồng sẵn sàng');
 }
 function initDrawCage(){
  const robots=document.querySelector('#cageRobots'),balls=document.querySelector('#cageBalls');
@@ -509,18 +549,20 @@ function startCageSequence(stats,draw,rounds){
  stage.classList.add('is-spinning');drum.classList.remove('is-spinning');void drum.offsetWidth;drum.classList.add('is-spinning');
  document.querySelectorAll('.cage-robot').forEach((node,i)=>node.classList.toggle('is-active',i===active));
  document.querySelectorAll('.cage-ball').forEach(node=>node.classList.remove('is-picked'));
- updateCageSignals(stats);
+ updateCageSignals(stats);renderCouncil(stats,active,robotTicketProfiles[active].name+' đã vào lồng · đang tính trọng số…');
  phase.textContent=robotTicketProfiles[active].name+' đang tính và quay lồng…';sequence.textContent='— — — — — —';
  draw.forEach((number,index)=>cageTimers.push(setTimeout(()=>{
   if(run!==cageRun)return;
   const ball=document.querySelector('.cage-ball[data-number="'+number+'"]');if(ball)ball.classList.add('is-picked');
   sequence.textContent=draw.slice(0,index+1).map(n=>String(n).padStart(2,'0')).join(' · ')+' · …';
+  renderCouncil(stats,active,robotTicketProfiles[active].name+' chốt bóng '+String(number).padStart(2,'0')+' theo tín hiệu lịch sử');
  },250+index*430)));
  cageTimers.push(setTimeout(()=>{
   if(run!==cageRun)return;
   stage.classList.remove('is-spinning');drum.classList.remove('is-spinning');
   document.querySelectorAll('.cage-robot').forEach((node,i)=>node.classList.toggle('is-active',i===active));
   phase.textContent='Đã chốt bộ số · tín hiệu lịch sử chỉ để tham khảo';
+  renderCouncil(stats,active,'Bộ số đã chốt · chuyển sang đối soát kết quả');
   sequence.textContent=cageText(draw);
  },250+draw.length*430+700));
 }
