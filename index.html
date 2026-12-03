@@ -451,7 +451,7 @@ function renderRobotLottery(){
  resultsNode.innerHTML=results.map((r,i)=>'<article class="ticket-result '+(i===0?'winner':'')+'" style="--robot-color:'+r.color+'"><div class="ticket-result-top"><i></i><b>#'+(i+1)+' '+r.name+'</b><em>'+r.role+'</em></div><strong>'+r.points.toLocaleString('vi-VN')+' điểm</strong><small>'+r.ticketWins+' vé trúng · tốt nhất '+r.best+'/6<br>6 số: '+r.hits[6]+' · 5 số: '+r.hits[5]+' · 4 số: '+r.hits[4]+' · 3 số: '+r.hits[3]+'<br>Trung bình '+r.average+' số/vé</small></article>').join('');
  resultsNode.hidden=false;promotion.innerHTML='<b>🏅 THĂNG CHỨC: '+winner.name+'</b><span>'+winner.role+' → Giám đốc vận hành may mắn · dẫn đầu với '+winner.points.toLocaleString('vi-VN')+' điểm.</span>';promotion.hidden=false;status.textContent='Đã mô phỏng '+(count*robotTicketProfiles.length).toLocaleString('vi-VN')+' vé — '+winner.name+' đứng đầu.'
 }
-document.querySelector('#runRobotLottery').onclick=renderRobotLottery;
+document.querySelector('#runRobotLottery').onclick=()=>{try{renderRobotLottery()}catch(e){const n=document.querySelector('#robotLotteryStatus');if(n)n.textContent='Lỗi mô phỏng: '+(e&&e.message?e.message:'không xác định');console.error(e)}};
 </script>
 </main>
 </body>
