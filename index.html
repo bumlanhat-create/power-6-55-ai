@@ -64,7 +64,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-v
 .flow-room b{color:#d9f99d}
 .flow-progress>div{background:#070b0c;border-color:#ffffff24}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-</style>
+.ticket-lab-card{background:#080b0cf5;border-color:#52616a;box-shadow:0 24px 70px #000b,inset 0 1px #ffffff0d}.ticket-lab-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}.ticket-lab-head h2{font-family:'Array',Inter,ui-sans-serif,sans-serif;font-size:clamp(28px,4vw,44px);font-weight:600;letter-spacing:-.045em;color:#f1f5f3;margin:7px 0 0}.ticket-command{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-top:18px}.ticket-command label{display:grid;gap:6px;color:#b8c5c7;font:11px ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;letter-spacing:.12em}.ticket-command input{width:112px;padding:11px 12px;border:1px solid #52616a;border-radius:7px;background:#0b1112;color:#d9f99d;font:700 15px ui-monospace,SFMono-Regular,Consolas,monospace}.ticket-command button{margin:0;background:#d9f99d;color:#0b110b;border-radius:7px;box-shadow:0 8px 24px #a3e63522}.ticket-draw{display:flex;align-items:center;gap:14px;margin-top:18px;padding:12px 14px;border:1px solid #ffffff22;border-radius:7px;background:#0b1011;font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#9aaeb0;letter-spacing:.12em}.ticket-draw strong{color:#f1f5f3;letter-spacing:.08em;font-size:17px}.ticket-results{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}.ticket-result{padding:12px;border:1px solid #ffffff1c;border-radius:7px;background:#0b1011;min-width:0}.ticket-result.winner{border-color:#d9f99d;background:#111b12;box-shadow:0 0 24px #a3e6351f}.ticket-result-top{display:flex;align-items:center;gap:7px}.ticket-result-top i{width:8px;height:8px;border-radius:50%;background:var(--robot-color);box-shadow:0 0 12px var(--robot-color);flex:none}.ticket-result-top b{font:700 12px ui-monospace,SFMono-Regular,Consolas,monospace;color:#f1f5f3}.ticket-result-top em{margin-left:auto;color:#d9f99d;font:700 11px ui-monospace,SFMono-Regular,Consolas,monospace;font-style:normal}.ticket-result strong{display:block;margin:12px 0 6px;color:#d9f99d;font-size:25px}.ticket-result small{display:block;color:#a7b8ba;font:11px ui-monospace,SFMono-Regular,Consolas,monospace;line-height:1.65}.promotion-banner{display:flex;align-items:center;gap:10px;margin-top:12px;padding:13px 15px;border:1px solid #d9f99d88;border-radius:7px;background:linear-gradient(90deg,#182414,#0b1110);color:#f1f5f3}.promotion-banner b{color:#d9f99d}.promotion-banner span{color:#bdcaca;font-size:12px}@media(max-width:820px){.ticket-results{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.ticket-lab-head{align-items:flex-start;flex-direction:column}.ticket-results{grid-template-columns:1fr}.ticket-command button{width:100%}.ticket-draw{align-items:flex-start;flex-direction:column;gap:5px}}</style>
 </head>
 <body>
 <div class="orb orb-a"></div><div class="orb orb-b"></div><main class="shell"><header class="topbar"><div class="brand"><span class="brand-mark">✦</span><span>POWER LAB / 6·55</span></div><span class="status">● Phân tích trực tiếp</span></header>
@@ -108,6 +108,15 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-v
 <p id="chartStatus" class="chart-status">Đang chờ dữ liệu…</p>
 </div>
 <div class="robot-report" id="robotReport" hidden><div class="robot-report-title">📋 BIÊN BẢN HỌP PHÒNG BAN</div><div id="robotReportList" class="report-grid"></div></div>
+<div class="card ticket-lab-card">
+<div class="ticket-lab-head"><div><div class="adventure3d-kicker">LUCKY OPS / TICKET SIMULATION</div><h2>Robot Ticket League ✦</h2></div><div class="three-badge">4 ROBOT · 1.000+ VÉ</div></div>
+<p class="muted">Cho mỗi robot mua tối thiểu 1.000 vé mô phỏng, đối chiếu với một bộ Power 6/55 giả lập và thăng chức robot có thành tích cao nhất.</p>
+<div class="ticket-command"><label for="robotTicketCount">Số vé / robot <input id="robotTicketCount" type="number" min="1000" max="5000" step="100" value="1000"></label><button id="runRobotLottery">🎟️ Mô phỏng mua vé</button><span id="robotLotteryStatus" class="adventure3d-status">Chưa mở phiên mô phỏng.</span></div>
+<div class="ticket-draw"><span>BỘ SỐ ĐỐI CHIẾU</span><strong id="robotDrawNumbers">—</strong></div>
+<div id="robotLotteryResults" class="ticket-results" hidden></div>
+<div id="robotPromotion" class="promotion-banner" hidden></div>
+<p class="three-note">Quy ước giải trí: vé khớp từ 3/6 số được tính là vé trúng mô phỏng. Không có giao dịch thật và không dự đoán xổ số.</p>
+</div>
 <div class="card adventure3d-card">
 <div class="adventure3d-head"><div><div class="adventure3d-kicker">DEPARTMENT FLOW / ISOMETRIC SIMULATION</div><h2>Department Flow 3D ✦</h2></div><div class="three-badge">4 PHÒNG · 4 ROBOT</div></div>
 <p class="muted">Điều phối nhân sự low-poly qua chuỗi Tiếp nhận → Xử lý → Kiểm duyệt & Đóng gói. Chọn robot hoặc nhấp vào phòng để điều động, giữ áp lực dưới 100% và hoàn thành 15 nhiệm vụ.</p>
@@ -411,6 +420,30 @@ function predict(draws){
 }
 document.querySelector('#aiToggle').onclick=()=>document.querySelector('#aiPanel').classList.toggle('open');
 document.querySelector('#run').onclick=()=>{try{const draws=parse(document.querySelector('#csv').value),r=predict(draws);document.querySelector('#result').style.display='block';document.querySelector('#balls').innerHTML=r.main.map(n=>'<span class="ball">'+String(n).padStart(2,'0')+'</span>').join('')+'<span class="ball special">'+String(r.special).padStart(2,'0')+'</span>';document.querySelector('#count').textContent=draws.length;document.querySelector('#sum').textContent=r.main.reduce((a,b)=>a+b,0);document.querySelector('#special').textContent=String(r.special).padStart(2,'0');document.querySelector('#note').textContent='6 bóng vàng là bộ số chính; bóng hồng là số đặc biệt. Kết quả thay đổi theo dữ liệu và tính ngẫu nhiên.';document.querySelector('#aiPanel').classList.add('open');document.querySelector('#aiStatus').innerHTML='AI đang bàn luận<span class="typing"></span>';document.querySelector('#aiText').textContent='';setTimeout(()=>{document.querySelector('#aiStatus').textContent='AI đã phân tích xong.';document.querySelector('#aiText').textContent=discuss(r,draws)},650)}catch(e){alert(e.message)}};
+
+const robotTicketProfiles=[
+ {name:'NOVA-01',role:'Điều phối',color:'#19b8d0'},
+ {name:'ATLAS-02',role:'Xử lý',color:'#f28b3d'},
+ {name:'MIRA-03',role:'Kiểm duyệt',color:'#8b74dc'},
+ {name:'ZEN-04',role:'Hồi sức',color:'#62bd54'}
+];
+function randomTicket(){const a=[];while(a.length<6){const n=1+Math.floor(Math.random()*55);if(!a.includes(n))a.push(n)}return a.sort((x,y)=>x-y)}
+function countMatches(ticket,draw){let hits=0;ticket.forEach(n=>{if(draw.includes(n))hits++});return hits}
+function renderRobotLottery(){
+ const input=document.querySelector('#robotTicketCount'),status=document.querySelector('#robotLotteryStatus'),resultsNode=document.querySelector('#robotLotteryResults'),promotion=document.querySelector('#robotPromotion'),draw=randomTicket();
+ let count=Math.max(1000,Math.min(5000,Number.parseInt(input.value,10)||1000));input.value=count;
+ const tiers={6:10000,5:500,4:50,3:5},drawText=draw.map(n=>String(n).padStart(2,'0')).join(' · ');
+ document.querySelector('#robotDrawNumbers').textContent=drawText+' / 6 số';
+ const results=robotTicketProfiles.map(profile=>{
+  const hits={3:0,4:0,5:0,6:0},ticketWins=0;let points=0,best=0,totalMatches=0;
+  for(let i=0;i<count;i++){const match=countMatches(randomTicket(),draw);best=Math.max(best,match);totalMatches+=match;for(const tier of [6,5,4,3]){if(match===tier){hits[tier]++;ticketWins++;points+=tiers[tier];break}}}
+  return {...profile,count,ticketWins,points,best,average:(totalMatches/count).toFixed(2),hits}
+ }).sort((a,b)=>b.points-a.points||b.ticketWins-a.ticketWins||b.best-a.best);
+ const winner=results[0];
+ resultsNode.innerHTML=results.map((r,i)=>'<article class="ticket-result '+(i===0?'winner':'')+'" style="--robot-color:'+r.color+'"><div class="ticket-result-top"><i></i><b>#'+(i+1)+' '+r.name+'</b><em>'+r.role+'</em></div><strong>'+r.points.toLocaleString('vi-VN')+' điểm</strong><small>'+r.ticketWins+' vé trúng · tốt nhất '+r.best+'/6<br>6 số: '+r.hits[6]+' · 5 số: '+r.hits[5]+' · 4 số: '+r.hits[4]+' · 3 số: '+r.hits[3]+'<br>Trung bình '+r.average+' số/vé</small></article>').join('');
+ resultsNode.hidden=false;promotion.innerHTML='<b>🏅 THĂNG CHỨC: '+winner.name+'</b><span>'+winner.role+' → Giám đốc vận hành may mắn · dẫn đầu với '+winner.points.toLocaleString('vi-VN')+' điểm.</span>';promotion.hidden=false;status.textContent='Đã mô phỏng '+(count*robotTicketProfiles.length).toLocaleString('vi-VN')+' vé — '+winner.name+' đứng đầu.'
+}
+document.querySelector('#runRobotLottery').onclick=renderRobotLottery;
 </script>
 </main>
 </body>
