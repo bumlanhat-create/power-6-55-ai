@@ -585,6 +585,7 @@ function renderRobotLottery(){
  document.querySelector('#robotDrawNumbers').textContent=lastDraw.map(n=>String(n).padStart(2,'0')).join(' · ')+' / 6 số · lượt cuối';
  resultsNode.innerHTML=ranked.map((r,i)=>'<article class="ticket-result '+(i===0&&!r.eliminated?'winner ':'')+(r.eliminated?'eliminated':'')+'" style="--robot-color:'+r.color+'"><div class="ticket-result-top"><i></i><b>#'+(i+1)+' '+r.name+'</b><em>'+(r.eliminated?'BỊ LOẠI':r.role)+'</em></div><strong>'+r.points.toLocaleString('vi-VN')+' điểm</strong><small>'+r.totalTickets.toLocaleString('vi-VN')+' vé đã rà · '+r.ticketWins+' vé trúng · tốt nhất '+r.best+'/6<br>6 số: '+r.hits[6]+' · 5 số: '+r.hits[5]+' · 4 số: '+r.hits[4]+' · 3 số: '+r.hits[3]+'<br>Chiến lược: '+r.strategy+'<br>Hạn mức cuối: '+r.limit.toLocaleString('vi-VN')+'/'+maxLimit.toLocaleString('vi-VN')+' · tăng '+(r.boosts*step)+' · trừ '+(r.penalties*step)+'</small></article>').join('');
  resultsNode.hidden=false;
+ renderAuditLog(states,stats);
  if(winner){promotion.innerHTML='<b>🏅 THĂNG CHỨC: '+winner.name+'</b><span>'+winner.role+' → Giám đốc vận hành may mắn · hạn mức mới '+winner.limit.toLocaleString('vi-VN')+' vé.</span>'}else{promotion.innerHTML='<b>⚠️ CHƯA CÓ THĂNG CHỨC</b><span>Không có nhân viên còn hoạt động đạt vé trúng trong phiên này.</span>'}
  promotion.hidden=false;status.textContent='Đã rà '+(states.reduce((sum,s)=>sum+s.totalTickets,0)).toLocaleString('vi-VN')+' vé trong '+rounds+' lượt · trần mỗi nhân viên '+maxLimit.toLocaleString('vi-VN')+'.'
  startCageSequence(stats,lastDraw,rounds)
