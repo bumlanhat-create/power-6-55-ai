@@ -7,3 +7,6 @@ This repository uses an independent implementation tailored to Power 6/55; it do
 ## Pixel FX
 
 The Lucky Draw countdown effect loads the MIT-licensed [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx) library at runtime via esm.sh. The integration uses its browser canvas API and the `countdown` effect; the project remains an independent Power 6/55 implementation.
+## Adventure game inspiration
+
+The Power Quest canvas mini-game is an independent implementation inspired by the game-canvas workflow described by [WhiteTowerAI/ohmygame](https://github.com/WhiteTowerAI/ohmygame). It does not copy OhMyGame source code or assets.
